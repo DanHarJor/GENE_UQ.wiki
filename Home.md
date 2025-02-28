@@ -6,6 +6,21 @@ The uncertainty information includes sensitivity information, the output distrib
 
 GENE is assumed to be perfect and not affected by numerical uncertainties or missing physics.
 
+# Status and Game Plan
+
+Some sparce grid methods have been tested with a 2D max of multivariate gaussians test function and it is not yet clear that higher levels will result in more points at the discontinuities for these methods.
+
+1. I should stick to the 2D dummy function until I can successfully apply a simple surplus based spatially adaptive sampling similar to the one in Dirk's paper. It should clearly sample closer to discontinuities when the number of adaptive cycles is increased. 
+
+2. Use a high dimensional dummy function and apply both your dimensionally adaptive approach and the spatially adaptive approach. This is not a great space for comparison because there will not be much intrinsic lower dimensionality for your method to exploit, but it will be a good space to set up the pipeline and make some practice plots.
+
+2.5 Before running full GENE I think we should also look at deploying the lower standard of convergence that I am working on. It will remove a lot of the NaNs. Any remaining NaNs can be given the value of the interpolant, and we can keep track of how many there are. 
+
+3. Oversample a GENE space and interpolate it to make a GENE dummy function. Then I can tune any hyperparameters of each approach with the dummy function, such as choice of basis and how many points to refine at a time and what is the refinement criteria, etc.
+
+4. Test both methods on the real GENE and see which one has an integral that converges with the fewest points. We can also look at how the sobel indicies converge, and how the full distribution converges (using Kulback Leiber divergence). We could potentially also oversample the space and compare with the integral, sobel indices and full distribution from that.
+
+
 # Computing the UQ information 
 
 ## Expectation and Variance:
