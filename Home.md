@@ -105,6 +105,12 @@ The grid has higher resolution in spatial regions of local features. Eg a bump i
 
 This method uses the surrogate model made from a low resolution grid and tests it with the points on a high resolution grid and refines the points with the greatest surrogate model error. When a grid point is refined the grid resolution is increased around that point.
 
+#### Problem specific ideas
+ - identify the modes and use this information to identify where mode boundaries are
+ - get the damping coefficient for growthrate or heatflux oscillations and use this instead of surplus, lower the damping coefficient the more multimodal it is and more likely near a mode transition / discontinuity. 
+ - maybe we could interpolate to find the parents, so we don't waste function evaluations on points only needed for the algorithem.
+
+
 ### Dimensionally Locally Adaptive
 There are many methods trying to combine the two types of adaptivity. SparceSpACE potentially has a good implementation of this. 
 
